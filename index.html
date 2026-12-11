@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS ENGINE - Premium Sniper System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- COLUNA ESQUERDA -->
+        <aside class="sidebar-left card-blur">
+            <div class="brand-section">
+                <div class="brand-sub">JARVIS ENGINE V4.5 · BUILD 29/11 (CORRIGIDO)</div>
+                <h1 class="brand-title">PREMIUM SNIPER SYSTEM</h1>
+            </div>
+
+            <!-- Sessão Atual -->
+            <div class="widget-section">
+                <h2 class="widget-title">SESSÃO ATUAL</h2>
+                <div class="winrate-container">
+                    <div class="winrate-label">
+                        <span>Win Rate</span>
+                        <span id="winrate-value" class="neon-green">N/D</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="winrate-bar" class="progress-bar-fill green-glow" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inteligência Jarvis -->
+            <div class="widget-section bordered-box cyan-border">
+                <h2 class="widget-title cyan-text">INTELIGÊNCIA JARVIS</h2>
+                <div class="info-grid">
+                    <div class="info-row">
+                        <span class="info-label">Acurácia Global:</span>
+                        <span id="global-accuracy" class="info-value text-cyan">N/D</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Memória:</span>
+                        <span id="memory-setups" class="info-value text-yellow">-- setups</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Top Setup:</span>
+                        <span id="top-setup" class="info-value text-green">N/D</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evolução em Background -->
+            <div class="widget-section bordered-box green-border">
+                <h2 class="widget-title text-green">EVOLUÇÃO EM BACKGROUND</h2>
+                <div class="info-grid">
+                    <div class="info-row">
+                        <span class="info-label">Status:</span>
+                        <span id="bg-status" class="info-value text-green">AGUARDANDO</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Ciclos:</span>
+                        <span id="bg-cycles" class="info-value">--</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Melhor WR:</span>
+                        <span id="bg-best-wr" class="info-value text-green">N/D</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Força Buy/Sell -->
+            <div class="widget-section">
+                <h2 class="widget-title">FORÇA (BUY/SELL)</h2>
+                <div class="force-container">
+                    <div class="force-labels">
+                        <span class="text-green">BUY: <span id="buy-force-val">--</span></span>
+                        <span class="text-red">SELL: <span id="sell-force-val">--</span></span>
+                    </div>
+                    <div class="force-bar-bg">
+                        <div id="buy-force-bar" class="force-bar-buy" style="width: 0%;"></div>
+                        <div id="sell-force-bar" class="force-bar-sell" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controle do Motor -->
+            <div class="widget-section motor-control">
+                <h2 class="widget-title">CONTROLE DO MOTOR</h2>
+                <button id="btn-restart" class="btn-neon-red">REINICIAR SISTEMA</button>
+            </div>
+        </aside>
+
+        <!-- COLUNA CENTRAL -->
+        <main class="main-content">
+            <!-- Tab Navigation Bar -->
+            <div class="dashboard-tabs">
+                <button id="tab-live" class="tab-btn active">MONITOR SNIPER LIVE</button>
+                <button id="tab-settings" class="tab-btn">CONFIGURAÇÕES DO MOTOR</button>
+                <button id="tab-neural" class="tab-btn">ENGENHARIA NEURAL</button>
+            </div>
+
+            <!-- Tab 1 Content: Live View -->
+            <div id="content-live" class="tab-content active">
+                <div class="main-live-grid">
+                    <!-- Animação Holográfica Orbit -->
+                    <div class="orbit-container">
+                        <div class="hologram-effect">
+                            <div class="orbit-ring ring-1"></div>
+                            <div class="orbit-ring ring-2"></div>
+                            <div class="orbit-ring ring-3"></div>
+                            <div class="central-core"></div>
+                        </div>
+                        <div id="expert-status" class="scanning-text">AGUARDANDO CONEXÃO...</div>
+                        <div id="signal-confirm-badge" class="signal-confirm-badge"></div>
+                    </div>
+
+                    <!-- Terminal do Motor (minimizável) -->
+                    <div id="terminal-box" class="terminal-box yellow-border">
+                        <div class="terminal-header text-yellow">
+                            <span>TERMINAL DO MOTOR</span>
+                            <span class="terminal-header-right">
+                                <span id="terminal-connection-badge" class="terminal-online-badge">DESCONECTADO</span>
+                                <button id="btn-toggle-terminal" class="terminal-toggle-btn" title="Minimizar terminal">−</button>
+                            </span>
+                        </div>
+                        <div id="terminal-logs" class="terminal-body text-green">
+                            [00:00:00] [SISTEMA] Aguardando conexão do robô C#...
+                        </div>
+                    </div>
+
+                    <!-- Olho do Jarvis (Live) -->
+                    <div class="live-monitor green-border">
+                        <div class="monitor-header text-green">OLHO DO JARVIS (LIVE)</div>
+                        <div class="monitor-canvas-container">
+                            <canvas id="live-chart-canvas"></canvas>
+                            <img id="live-screenshot" src="" style="width: 100%; height: 100%; object-fit: contain; display: none; border-radius: 4px;" />
+                            <div id="live-timestamp" class="live-overlay-text">HORA LOCAL: --:--:--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2 Content: Settings View -->
+            <div id="content-settings" class="tab-content">
+                <div class="settings-scroll-container">
+                    <div class="settings-grid">
+                        <!-- Sec 4: Integração de Sinais -->
+                        <div class="settings-card bordered-box cyan-border">
+                            <h3 class="settings-sec-title text-cyan">INTEGRAÇÃO DE SINAIS</h3>
+                            <div class="form-row">
+                                <div class="form-group half">
+                                    <label>Telegram Bot</label>
+                                    <select id="cfg-enable-tg">
+                                        <option value="false">Desativado</option>
+                                        <option value="true">Ativado</option>
+                                    </select>
+                                </div>
+                                <div class="form-group half">
+                                    <label>Webhook URL</label>
+                                    <select id="cfg-enable-wh">
+                                        <option value="false">Desativado</option>
+                                        <option value="true">Ativado</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Telegram Bot Token</label>
+                                <input type="password" id="cfg-tg-token" placeholder="Token do Telegram Bot">
+                            </div>
+                            <div class="form-group">
+                                <label>Telegram Chat ID</label>
+                                <input type="text" id="cfg-tg-chat" placeholder="ID do Chat/Canal">
+                            </div>
+                            <div class="form-group">
+                                <label>Webhook Endpoint URL</label>
+                                <input type="text" id="cfg-wh-url" placeholder="http://exemplo.com/endpoint">
+                            </div>
+                            <div class="btn-row">
+                                <button id="btn-test-tg" class="btn-neon-cyan half">TESTAR TG</button>
+                                <button id="btn-test-wh" class="btn-neon-cyan half">TESTAR WH</button>
+                            </div>
+                            <div style="margin-top: 10px;">
+                                <button id="btn-save-integration" class="btn-neon-green" style="width: 100%;">SALVAR INTEGRAÇÃO</button>
+                            </div>
+                        </div>
+
+                        <!-- Sec 4b: OpenRouter AI Config -->
+                        <div class="settings-card bordered-box yellow-border">
+                            <h3 class="settings-sec-title text-yellow">🌐 OPENROUTER AI (LLM)</h3>
+                            <div class="form-row">
+                                <div class="form-group half">
+                                    <label>Status OpenRouter</label>
+                                    <select id="cfg-enable-openrouter">
+                                        <option value="true">Ativado</option>
+                                        <option value="false">Desativado (Fallback Local)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group half">
+                                    <label>Modelo LLM (Grátis OpenRouter)</label>
+                                    <select id="cfg-openrouter-model">
+                                        <option value="openrouter/free">openrouter/free (Roteador Automático Grátis)</option>
+                                        <option value="nvidia/nemotron-3.5-lightning:free">Nemotron 3.5 Lightning (grátis)</option>
+                                        <option value="alpindale/laguna-s-2.1:free">Laguna S 2.1 (grátis)</option>
+                                        <option value="inkling/inkling:free">Inkling (grátis)</option>
+                                        <option value="alpindale/laguna-xs-2.1:free">Laguna XS 2.1 (grátis)</option>
+                                        <option value="northcode/mini-code:free">Mini Código Norte (gratuito)</option>
+                                        <option value="nvidia/nemotron-3.5-content-safety:free">Nemotron 3.5 Segurança de Conteúdo (gratuito)</option>
+                                        <option value="nvidia/nemotron-3-ultra:free">Nemotron 3 Ultra (grátis)</option>
+                                        <option value="minimax/minimax-m3:free">MiniMax M3 (grátis)</option>
+                                        <option value="nvidia/nemotron-3-nano-omni:free">Nemotron 3 Nano Omni (grátis)</option>
+                                        <option value="google/gemma-4-26b-a4b:free">Gemma 4 26B A4B (grátis)</option>
+                                        <option value="google/gemma-4-31b:free">Gemma 4 31B (grátis)</option>
+                                        <option value="dots/dots3-note:free">Dots3-Note (gratuita)</option>
+                                        <option value="liquid/lfm-2.5-2.6b:free">LFM2.5-2.6B (gratuito)</option>
+                                        <option value="minimax/minimax-m2.7:free">MiniMax M2.7 (grátis)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>OpenRouter API Key</label>
+                                <input type="password" id="cfg-openrouter-key" placeholder="sk-or-v1-...">
+                            </div>
+                            <div class="btn-row">
+                                <button id="btn-test-openrouter" class="btn-neon-yellow half">TESTAR CONEXÃO AI</button>
+                                <button id="btn-save-openrouter" class="btn-neon-green half">SALVAR OPENROUTER</button>
+                            </div>
+                            <div style="margin-top: 10px; background: rgba(255, 234, 0, 0.05); border: 1px dashed rgba(255, 234, 0, 0.3); padding: 8px 12px; border-radius: 4px; font-size: 0.78rem; color: #ffea00; display: flex; align-items: center; gap: 8px;">
+                                <span>🤖</span>
+                                <div><b>AUTO-PILOTO & TREINO AUTOMÁTICO:</b> A IA gerencia continuamente o aprendizado das redes neurais, indicadores e balanceamento de acurácia em segundo plano.</div>
+                            </div>
+                        </div>
+
+                        <!-- Sec 5: Métricas de Performance IA -->
+                        <div class="settings-card bordered-box green-border full-width">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <h3 class="settings-sec-title text-green" style="margin-bottom: 0;">MÉTRICAS DE PERFORMANCE DA IA</h3>
+                                <button id="btn-refresh-metrics" class="btn-neon-green" style="padding: 6px 12px; font-size: 0.8rem;">CALCULAR MÉTRICAS</button>
+                            </div>
+                            <div class="metrics-grid">
+                                <div class="metric-box">
+                                    <div class="metric-val text-green" id="met-accuracy">N/D</div>
+                                    <div class="metric-lbl">Acurácia Geral</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-val text-cyan" id="met-precision">N/D</div>
+                                    <div class="metric-lbl">Precisão</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-val text-yellow" id="met-recall">N/D</div>
+                                    <div class="metric-lbl">Sensibilidade (Recall)</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-val text-green" id="met-f1">N/D</div>
+                                    <div class="metric-lbl">F1-Score</div>
+                                </div>
+                            </div>
+                            <div class="confusion-matrix-container" style="margin-top: 20px;">
+                                <h4 class="section-subtitle" style="text-align: center; margin-bottom: 10px;">MATRIZ DE CONFUSÃO (DADOS DE TESTE)</h4>
+                                <table class="confusion-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Real \ Previsto</th>
+                                            <th>Previu Alta (p > 50%)</th>
+                                            <th>Previu Queda (p &le; 50%)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-hdr">Subiu Realmente</td>
+                                            <td class="cell-green">TP: <span id="met-tp">--</span></td>
+                                            <td class="cell-red">FN: <span id="met-fn">--</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-hdr">Caiu Realmente</td>
+                                            <td class="cell-red">FP: <span id="met-fp">--</span></td>
+                                            <td class="cell-green">TN: <span id="met-tn">--</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div id="met-total-tests" style="text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">Aguardando métricas...</div>
+                            </div>
+                        </div>
+
+                        <!-- Sec 6: Backtesting Comparativo -->
+                        <div class="settings-card bordered-box yellow-border full-width">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <h3 class="settings-sec-title text-yellow" style="margin-bottom: 0;">BACKTESTING COMPARATIVO</h3>
+                                <button id="btn-run-backtest" class="btn-neon-yellow" style="padding: 6px 12px; font-size: 0.8rem;">EXECUTAR BACKTEST COMPLETADO</button>
+                            </div>
+                            <div class="backtest-table-container">
+                                <table class="backtest-table" id="backtest-results-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Estratégia</th>
+                                            <th>Cap. Inicial</th>
+                                            <th>Cap. Final</th>
+                                            <th>Retorno Líquido</th>
+                                            <th>Trades</th>
+                                            <th>Win Rate</th>
+                                            <th>Max Drawdown</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="7" style="text-align: center; color: var(--text-muted); font-style: italic; padding: 20px 0;">Clique em "Executar Backtest" para processar.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3 Content: Neural Monitor -->
+            <div id="content-neural" class="tab-content">
+                <div class="neural-scroll-container">
+                    <div class="neural-grid">
+
+                        <!-- Card 1 (TOP): Grafo Interativo de Sinapses Neurais -->
+                        <div class="neural-card bordered-box green-border full-width">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                                <h3 class="neural-sec-title text-green" style="margin:0;">🌌 GRAFO DE CONEXÕES NEURONAIS & FLUXO DE SINAPSES (LIVE)</h3>
+                                <span class="badge bg-gray" style="font-size:0.75rem;">AGUARDANDO DADOS</span>
+                            </div>
+                            <div style="position:relative; width:100%; height:390px; background:#04070d; border-radius:8px; border:1px solid rgba(0,255,136,0.2); overflow:hidden;">
+                                <canvas id="synapses-mesh-canvas" style="width:100%; height:100%; display:block;"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 (TOP): Controlador Master Jarvis AI -->
+                        <div class="neural-card bordered-box yellow-border full-width">
+                            <h3 class="neural-sec-title text-yellow">🤖 CONTROLADOR MASTER JARVIS AI & AUTOTUNING</h3>
+                            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:12px;">
+                                <div style="background:rgba(255,234,0,0.05); padding:10px; border-radius:6px; border:1px solid rgba(255,234,0,0.2);">
+                                    <div style="font-size:0.75rem; color:#888;">Status do Otimizador</div>
+                                    <div style="color:#ffea00; font-weight:bold; font-size:1.0rem;">--</div>
+                                </div>
+                                <div style="background:rgba(0,255,136,0.05); padding:10px; border-radius:6px; border:1px solid rgba(0,255,136,0.2);">
+                                    <div style="font-size:0.75rem; color:#888;">Taxa de Aprendizado (LR Sugerida)</div>
+                                    <div id="synapse-lr-display" style="color:#00ff88; font-weight:bold; font-size:1.0rem;">--</div>
+                                </div>
+                                <div style="background:rgba(0,229,255,0.05); padding:10px; border-radius:6px; border:1px solid rgba(0,229,255,0.2);">
+                                    <div style="font-size:0.75rem; color:#888;">Limiar de Decisão Otimizado</div>
+                                    <div id="synapse-thresh-display" style="color:#00e5ff; font-weight:bold; font-size:1.0rem;">--</div>
+                                </div>
+                            </div>
+                            <div style="margin-top:8px;">
+                                <span class="info-label" style="display:block; margin-bottom:4px; font-weight:bold; color:#ffea00;">🧠 PARECER DE OTIMIZAÇÃO & DIRETRIZES DO JARVIS:</span>
+                                <div id="synapse-advice-display" style="background:rgba(255,234,0,0.08); color:#ffea00; padding:12px; border-left:4px solid #ffea00; border-radius:4px; font-size:0.9rem; font-family:'Share Tech Mono', monospace;">
+                                    Aguardando dados do backend...
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Cérebro & Evolução Neural -->
+                        <div class="neural-card bordered-box cyan-border full-width">
+                            <h3 class="neural-sec-title text-cyan">🧬 EVOLUÇÃO CONTÍNUA DAS REDES NEURAIS (AUTO-PILOTO)</h3>
+                            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
+                                <div style="background:rgba(0,229,255,0.05); padding:10px; border-radius:6px; border:1px solid rgba(0,229,255,0.2);">
+                                    <div style="font-size:0.75rem; color:#888;">Ciclos de Treino (Background)</div>
+                                    <div id="or-brain-cycles" style="color:#00e5ff; font-weight:bold; font-size:1.1rem;">--</div>
+                                </div>
+                                <div style="background:rgba(255,183,3,0.05); padding:10px; border-radius:6px; border:1px solid rgba(255,183,3,0.2);">
+                                    <div style="font-size:0.75rem; color:#888;">Memória de Setups Analisados</div>
+                                    <div id="or-brain-setups" style="color:#ffb703; font-weight:bold; font-size:1.1rem;">--</div>
+                                </div>
+                                <div style="background:rgba(0,255,136,0.05); padding:10px; border-radius:6px; border:1px solid rgba(0,255,136,0.2);">
+                                    <div style="font-size:0.75rem; color:#888;">Acurácia / WR Estimado</div>
+                                    <div id="or-brain-wr" style="color:#00ff88; font-weight:bold; font-size:1.1rem;">N/D</div>
+                                </div>
+                                <div style="background:rgba(0,255,136,0.05); padding:10px; border-radius:6px; border:1px solid rgba(0,255,136,0.2);">
+                                    <div style="font-size:0.75rem; color:#888;">Taxa de Aprendizado (LR)</div>
+                                    <div style="color:#00ff88; font-weight:bold; font-size:0.95rem;">--</div>
+                                </div>
+                                <div style="background:rgba(255,183,3,0.05); padding:10px; border-radius:6px; border:1px solid rgba(255,183,3,0.2);">
+                                    <div style="font-size:0.75rem; color:#888;">Total de Pesos & Viéses</div>
+                                    <div style="color:#ffb703; font-weight:bold; font-size:0.95rem;">--</div>
+                                </div>
+                                <div style="background:rgba(255,74,90,0.05); padding:10px; border-radius:6px; border:1px solid rgba(255,74,90,0.2);">
+                                    <div style="font-size:0.75rem; color:#888;">Função de Ativação</div>
+                                    <div style="color:#ff4a5a; font-weight:bold; font-size:0.95rem;">--</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Interação & Fluxo de Dados OpenRouter IA -->
+                        <div class="neural-card bordered-box yellow-border full-width" id="or-telemetry-card">
+                            <h3 class="neural-sec-title text-yellow">🤖 INTERAÇÃO & FLUXO DE DADOS — OPENROUTER IA</h3>
+                            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:12px;">
+                                <div class="neural-arch-detail" style="background:rgba(255,234,0,0.05); padding:8px 12px; border-radius:6px; border:1px solid rgba(255,234,0,0.2);">
+                                    <span class="info-label">Modelo Conectado:</span>
+                                    <span id="or-telemetry-model" class="info-value text-yellow" style="font-weight:bold;">--</span>
+                                </div>
+                                <div class="neural-arch-detail" style="background:rgba(0,229,255,0.05); padding:8px 12px; border-radius:6px; border:1px solid rgba(0,229,255,0.2);">
+                                    <span class="info-label">Latência API:</span>
+                                    <span id="or-telemetry-latency" class="info-value text-cyan">--</span>
+                                </div>
+                                <div class="neural-arch-detail" style="background:rgba(0,255,136,0.05); padding:8px 12px; border-radius:6px; border:1px solid rgba(0,255,136,0.2);">
+                                    <span class="info-label">Confiança LLM:</span>
+                                    <span id="or-telemetry-conf" class="info-value text-green">N/D</span>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-bottom:12px;">
+                                <span class="info-label" style="display:block; margin-bottom:4px; font-weight:bold; color:#ffea00;">🧠 PARECER & RACIOCÍNIO EM TEMPO REAL DA IA:</span>
+                                <div id="or-telemetry-reasoning" style="background:rgba(255,234,0,0.08); color:#ffea00; padding:12px; border-left:4px solid #ffea00; border-radius:4px; font-size:0.95rem; font-family:'Share Tech Mono', monospace; line-height:1.4;">
+                                    OpenRouter desativado: nenhuma chamada automática é feita neste build.
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="info-label" style="display:block; margin-bottom:4px; font-weight:bold; color:#00e5ff;">⚡ PAYLOAD ENVIADO PARA A IA (REDES NEURAIS + INDICADORES DE MERCADO):</span>
+                                <pre id="or-telemetry-payload" style="background:#070b12; color:#00ffcc; padding:12px; border-radius:6px; font-family:'Share Tech Mono', monospace; font-size:0.75rem; overflow-x:auto; border:1px solid rgba(0,255,204,0.2); margin:0;">{ "status": "Aguardando envio..." }</pre>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <footer class="footer-note text-green">
+                JARVIS SNIPER V4.5 • PAINEL LOCAL
+            </footer>
+        </main>
+
+        <!-- COLUNA DIREITA -->
+        <aside class="sidebar-right card-blur">
+            <!-- Análise do Especialista -->
+            <div class="widget-section border-bottom">
+                <div class="expert-header">
+                    <h2 class="widget-title">ANÁLISE DO ESPECIALISTA</h2>
+                    <span id="macro-trend-badge" class="badge bg-gray">MACRO: --</span>
+                </div>
+                <div id="expert-signal-text" class="signal-highlight">AGUARDANDO</div>
+                <div id="fallback-warning" class="warning-text">
+                    [SISTEMA] Conectando ao backend C#...
+                </div>
+            </div>
+
+            <!-- Estrutura -->
+            <div class="widget-section border-bottom">
+                <h3 class="section-subtitle">ESTRUTURA (10M)</h3>
+                <div id="market-structure" class="structure-value">LATERAL</div>
+            </div>
+
+            <!-- Stacked Ensemble: OpenRouter AI -->
+            <div class="widget-section border-bottom">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                    <h3 class="section-subtitle" style="margin:0;">SÍNTESE OPENROUTER AI</h3>
+                    <span id="openrouter-badge" class="badge bg-gray" style="font-size:0.7rem; padding:2px 6px;">AGUARDANDO</span>
+                </div>
+                <div style="font-size:0.75rem; color:#888;">Modelo LLM Conectado:</div>
+                <div id="openrouter-model-display" style="font-weight:bold; color:#ffea00; font-size:0.85rem; margin-bottom:8px; word-break:break-all;">--</div>
+                <div class="ensemble-row">
+                    <span class="ensemble-label">Indicadores NN:</span>
+                    <span id="nn-indicator-pred" class="ensemble-value">—</span>
+                </div>
+                <div class="ensemble-row">
+                    <span class="ensemble-label">Candles NN:</span>
+                    <span id="nn-candle-pred" class="ensemble-value">—</span>
+                </div>
+                <div class="ensemble-row">
+                    <span class="ensemble-label">OpenRouter:</span>
+                    <span id="nn-ensemble-pred" class="ensemble-value">—</span>
+                </div>
+                <div class="ensemble-arch">
+                    <span id="nn-arch-indicator" class="arch-text"></span>
+                    <span id="nn-arch-candle" class="arch-text"></span>
+                    <span id="nn-arch-ensemble" class="arch-text"></span>
+                </div>
+            </div>
+
+            <!-- Candlestick Vision -->
+            <div class="widget-section border-bottom">
+                <h3 class="section-subtitle">CANDLESTICK VISION</h3>
+                <div id="candle-vision-pattern" class="vision-value">--</div>
+                <div id="candle-vision-desc" class="vision-desc">--</div>
+            </div>
+
+            <!-- Sessão Expert / Operações -->
+            <div class="widget-section operations-section">
+                <div class="operations-header">
+                    <h2 class="widget-title">SESSÃO EXPERT</h2>
+                    <span id="session-stats" class="text-green">-- W / -- L</span>
+                </div>
+                <div id="operations-list" class="operations-list">
+                    <!-- Trades list will be populated here -->
+                    <div class="no-operations">Nenhuma operação nesta sessão.</div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

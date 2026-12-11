@@ -1,0 +1,32 @@
+{
+  "ActiveStrategy": "DeepEnsemble",
+  "RsiPeriod": 14,
+  "RsiOverbought": 60,
+  "RsiOversold": 30,
+  "SmaShortPeriod": 9,
+  "SmaMediumPeriod": 14,
+  "SmaLongPeriod": 50,
+  "EmaMacroPeriod": 100,
+  "BollingerPeriod": 20,
+  "AtrPeriod": 14,
+  "AdxPeriod": 14,
+  "MacdFastPeriod": 12,
+  "MacdSlowPeriod": 26,
+  "MacdSignalPeriod": 9,
+  "TelegramBotToken": "",
+  "TelegramChatId": "",
+  "WebhookUrl": "",
+  "EnableTelegram": false,
+  "EnableWebhook": false,
+  "UseRealData": true,
+  "RealDataSymbol": "ETHUSDT",
+  "RealDataSymbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "DOGEUSDT",
+    "ADAUSDT"
+  ],
+  "RealDataInterval": "5m",
+  "BrokerWindowTitleKeyword": "binarium"
+}
